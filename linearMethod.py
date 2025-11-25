@@ -1,0 +1,121 @@
+import csv
+import time
+    # linear method
+    # make a key based off of string make consistent
+    # if collision go next in list until you find an open spot
+
+    # linkedlist method
+    # make a key based off of string make consistent
+    # if collision append
+
+    # prime numbers method
+    # I dont know yet
+
+def hashFunction(stringData): 
+    pass
+
+characters= [["a", 2], ["b", 3], ["c", 5], ["d", 7], ["e", 11], ["f", 13], ["g", 17],["h", 19], ["i", 23], ["j", 29], ["k", 31], ["l", 37], ["m", 41], ["n", 43],["o", 47], ["p", 53], ["q", 59], ["r", 61], ["s", 67], ["t", 71], ["u", 73],["v", 79], ["w", 83], ["x", 89], ["y", 97], ["z", 101],["0", 103], ["1", 107], ["2", 109], ["3", 113], ["4", 127], ["5", 131],["6", 137], ["7", 139], ["8", 149], ["9", 151],["!", 157], ['"', 163], ["#", 167], ["$", 173], ["%", 179], ["&", 181],["'", 191], ["(", 193], [")", 197], ["*", 199], ["+", 211], [",", 223],["-", 227], [".", 229], ["/", 233],[":", 239], [";", 241], ["<", 251], ["=", 257], [">", 263], ["?", 269],["@", 271],["[", 277], ["\\", 281], ["]", 283], ["^", 293], ["_", 307], ["`", 311],["{", 313], ["|", 317], ["}", 331], ["~", 337]]
+
+
+size = 15000
+hashTableName = [None] * size
+hashTableQuote = [None] * size
+
+
+file = "MOCK_DATA.csv"
+counter = 0
+
+movies = []
+
+with open(file,'r', newline='', encoding="utf8") as csvfile:
+    reader = csv.reader(csvfile)
+    for row in reader:
+        if counter == 0:
+            counter+=1
+            continue
+        print(row)
+        # create a Dataitem from row (movie = DataItem(row))
+        # feed the appropriate field into the hash function
+        #   to get key
+        # mod the key value by the hash table length
+        # try to insert DataItem into the hash table
+        # handle any collisions
+        movies.append(row)
+        counter+=1
+
+print(counter)
+
+def hash_num(word,chars):
+    num = 0
+    # for each letter word
+    for i in word:
+        # check each number associated with a number in the char list
+        for j in chars:
+            # if i matches the letter add the number value to the total
+            if i == j[0]:
+                num += j[1]
+
+    return num
+
+# def hash_list(movies,chars):
+#     numList = []
+#     # for each movie in movies
+#     for i in movies:
+#         # find the value for the name
+#         num = hash_num(i[0],chars)
+#         # append the value to the list
+#         numList.append(num)
+#     return numList
+
+
+# numList = hash_list(movies,characters)
+
+# print(numList)
+
+
+def insert_linear(movie, table):
+    # set the key i got from the name
+    key = hash_num(movie[0],characters)
+    # to prevent it from going outside of the range
+    i = key % size      
+    # tracks collisions
+    collisions = 0
+    # if the spot is taken go next and add 1 to collisions
+    while table[i] != None: 
+        i = (i + 1) % size
+        collisions+=1
+
+    #set the index thats open to the movie
+    table[i] = movie
+
+    return collisions
+
+# Count the wasted spots
+def wastedSpots():
+    wastedSpots = 0
+    # for each empty spot in the hashtable add 1
+    for i in hashTableName:
+        if i == None:
+            wastedSpots+=1
+    return wastedSpots
+
+# print all the stats
+def printStats():
+    wasted = wastedSpots()
+    print("Linear Method:")
+    print(f"Spots wasted: {wasted}")
+    print(f"Collisions: {collisions}")
+    print(f"Time Taken: {end-start:0.2f} seconds")
+
+start = time.time()
+
+collisions = 0
+
+for movie in movies:
+    # catch the temp variable to add the collisions up each time a movie is added
+    temp = insert_linear(movie, hashTableName)
+    collisions = collisions + temp
+
+print(hashTableName)
+end = time.time()
+printStats()
