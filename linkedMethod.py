@@ -103,7 +103,7 @@ def wastedSpots(table):
 # print all the stats
 def printStatsName():
     wasted = wastedSpots(hashTableName)
-    print("Linear Method:")
+    print("Linked Method:")
     print("Name version")
     print(f"Spots wasted: {wasted}")
     print(f"Collisions: {collisions}")
@@ -111,7 +111,7 @@ def printStatsName():
 
 def printStatsQuote():
     wasted = wastedSpots(hashTableQuote)
-    print("Linear Method:")
+    print("Linked Method:")
     print("Quote version")
     print(f"Spots wasted: {wasted}")
     print(f"Collisions: {collisions}")
