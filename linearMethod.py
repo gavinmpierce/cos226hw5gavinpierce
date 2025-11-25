@@ -73,9 +73,26 @@ def hash_num(word,chars):
 # print(numList)
 
 
-def insert_linear(movie, table):
+def insertLinear(movie, table):
     # set the key i got from the name
     key = hash_num(movie[0],characters)
+    # to prevent it from going outside of the range
+    i = key % size      
+    # tracks collisions
+    collisions = 0
+    # if the spot is taken go next and add 1 to collisions
+    while table[i] != None: 
+        i = (i + 1) % size
+        collisions+=1
+
+    #set the index thats open to the movie
+    table[i] = movie
+
+    return collisions
+
+def insertLinearQuote(movie, table):
+    # set the key i got from the name
+    key = hash_num(movie[8],characters)
     # to prevent it from going outside of the range
     i = key % size      
     # tracks collisions
@@ -100,12 +117,21 @@ def wastedSpots():
     return wastedSpots
 
 # print all the stats
-def printStats():
+def printStatsName():
     wasted = wastedSpots()
     print("Linear Method:")
+    print("Name version")
     print(f"Spots wasted: {wasted}")
     print(f"Collisions: {collisions}")
     print(f"Time Taken: {end-start:0.2f} seconds")
+
+def printStatsQuote():
+    wasted = wastedSpots()
+    print("Linear Method:")
+    print("Quote version")
+    print(f"Spots wasted: {wasted}")
+    print(f"Collisions: {collisions}")
+    print(f"Time Taken: {end-start:0.2f} seconds\n")
 
 start = time.time()
 
@@ -113,9 +139,20 @@ collisions = 0
 
 for movie in movies:
     # catch the temp variable to add the collisions up each time a movie is added
-    temp = insert_linear(movie, hashTableName)
+    temp = insertLinear(movie, hashTableName)
     collisions = collisions + temp
 
-print(hashTableName)
 end = time.time()
-printStats()
+printStatsName()
+
+start = time.time()
+
+collisions = 0
+
+for movie in movies:
+    # catch the temp variable to add the collisions up each time a movie is added
+    temp = insertLinearQuote(movie, hashTableQuote)
+    collisions = collisions + temp
+
+end = time.time()
+printStatsQuote()
