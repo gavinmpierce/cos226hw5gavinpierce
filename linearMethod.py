@@ -119,6 +119,7 @@ def wastedSpots():
 # print all the stats
 def printStatsName():
     wasted = wastedSpots()
+    print("File Name: LinearMethod.py")
     print("Linear Method:")
     print("Name version")
     print(f"Spots wasted: {wasted}")
@@ -127,6 +128,7 @@ def printStatsName():
 
 def printStatsQuote():
     wasted = wastedSpots()
+    print("File Name: LinearMethod.py")
     print("Linear Method:")
     print("Quote version")
     print(f"Spots wasted: {wasted}")
