@@ -123,7 +123,7 @@ def wastedSpots(table):
 # print all the stats
 def printStatsName():
     wasted = wastedSpots(hashTableName)
-    print("File Name: LinkedMethod2.py")
+    print("File Name: LinkedMethod3.py")
     print("Linked Method:")
     print("Name version")
     print(f"Spots wasted: {wasted}")
@@ -132,7 +132,7 @@ def printStatsName():
 
 def printStatsQuote():
     wasted = wastedSpots(hashTableQuote)
-    print("File Name: LinkedMethod2.py")
+    print("File Name: LinkedMethod3.py")
     print("Linked Method:")
     print("Quote version")
     print(f"Spots wasted: {wasted}")
